@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' file:; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:;" />
+  <title>macterm</title>
+  <link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="tabbar">
+    <div id="tabs"></div>
+    <button id="new-tab" title="New tab (⌘T)">+</button>
+    <div class="spacer"></div>
+    <button id="settings-btn" title="Settings (⌘,)">⚙</button>
+  </header>
+
+  <main id="terminals"></main>
+
+  <aside id="settings-panel" hidden>
+    <h2>Settings</h2>
+
+    <label class="field">
+      <span>Theme</span>
+      <select id="theme-select"></select>
+    </label>
+
+    <label class="field">
+      <span>Font</span>
+      <input id="font-family" list="font-list" placeholder="Menlo" spellcheck="false" />
+      <datalist id="font-list">
+        <option value="SF Mono"></option>
+        <option value="Menlo"></option>
+        <option value="Monaco"></option>
+        <option value="JetBrains Mono"></option>
+        <option value="Fira Code"></option>
+        <option value="Cascadia Code"></option>
+        <option value="Hack"></option>
+        <option value="IBM Plex Mono"></option>
+        <option value="Source Code Pro"></option>
+        <option value="Courier New"></option>
+      </datalist>
+    </label>
+
+    <label class="field">
+      <span>Font size <output id="font-size-value">13</output> px</span>
+      <input id="font-size" type="range" min="9" max="28" step="1" />
+    </label>
+
+    <label class="field">
+      <span>Opacity <output id="opacity-value">100</output> %</span>
+      <input id="opacity" type="range" min="10" max="100" step="5" />
+    </label>
+
+    <label class="field checkbox">
+      <input id="vertical-tabs" type="checkbox" />
+      <span>Vertical tabs (left sidebar)</span>
+    </label>
+
+    <label class="field checkbox">
+      <input id="blur-background" type="checkbox" />
+      <span>Background blur</span>
+    </label>
+
+    <label class="field checkbox">
+      <input id="copy-on-select" type="checkbox" />
+      <span>Copy on select</span>
+    </label>
+
+    <label class="field checkbox">
+      <input id="quit-on-last-tab" type="checkbox" />
+      <span>Quit app when the last tab closes</span>
+    </label>
+
+    <label class="field checkbox">
+      <input id="option-as-meta" type="checkbox" />
+      <span>Use Option as Meta (⌥ = ESC; turn off to type | @ # with ⌥)</span>
+    </label>
+
+    <button id="settings-close">Close</button>
+  </aside>
+
+  <script src="../node_modules/@xterm/xterm/lib/xterm.js"></script>
+  <script src="../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+  <script src="../node_modules/@xterm/addon-web-links/lib/addon-web-links.js"></script>
+  <script src="themes.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

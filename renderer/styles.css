@@ -1,0 +1,247 @@
+:root {
+  --bg: #11111b;
+  --fg: #cdd6f4;
+  --accent: #89b4fa;
+  --cursor: #f5e0dc;
+  --border: color-mix(in srgb, var(--fg) 12%, transparent);
+  --chrome: color-mix(in srgb, var(--bg) 92%, var(--fg) 8%);
+  --hover: color-mix(in srgb, var(--fg) 9%, transparent);
+  --muted: color-mix(in srgb, var(--fg) 62%, transparent);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ---------- Barra de pestañas ---------- */
+
+#tabbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 46px;
+  padding: 0 10px 0 84px; /* espacio para los semáforos de macOS */
+  -webkit-app-region: drag;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+#tabbar button { -webkit-app-region: no-drag; }
+
+#tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  -webkit-app-region: no-drag;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 110px;
+  max-width: 220px;
+  height: 30px;
+  padding: 0 6px 0 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: default;
+  white-space: nowrap;
+  transition: background 0.12s ease;
+}
+.tab:hover { background: var(--hover); }
+.tab.active {
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 9%, transparent);
+}
+.tab-title { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+
+.tab-close {
+  width: 17px;
+  height: 17px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: default;
+  opacity: 0;
+}
+.tab:hover .tab-close, .tab.active .tab-close { opacity: 0.65; }
+.tab-close:hover { background: var(--hover); opacity: 1; }
+
+#new-tab, #settings-btn {
+  width: 27px;
+  height: 27px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  cursor: default;
+  flex-shrink: 0;
+}
+#new-tab:hover, #settings-btn:hover { background: var(--hover); color: var(--fg); }
+
+.spacer { flex: 1; -webkit-app-region: drag; height: 100%; }
+
+/* ---------- Pestañas verticales (barra lateral) ---------- */
+
+body.tabs-vertical { flex-direction: row; }
+
+body.tabs-vertical #tabbar {
+  flex-direction: column;
+  align-items: stretch;
+  width: 210px;
+  height: 100%;
+  padding: 46px 8px 10px 8px; /* hueco para los semáforos */
+  gap: 2px;
+  border-bottom: 0;
+  border-right: 1px solid var(--border);
+}
+
+body.tabs-vertical #tabs {
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-width: none;
+}
+
+body.tabs-vertical .tab {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  flex-shrink: 0;
+  height: 32px;
+}
+
+body.tabs-vertical #new-tab,
+body.tabs-vertical #settings-btn { align-self: flex-start; }
+
+body.tabs-vertical .spacer { flex: 1; width: auto; height: auto; }
+
+body.tabs-vertical #terminals { min-width: 0; }
+
+/* ---------- Terminales ---------- */
+
+#terminals { flex: 1; position: relative; min-height: 0; background: var(--bg); }
+
+.tab-page { position: absolute; inset: 0; display: none; }
+.tab-page.active { display: flex; }
+
+/* Árbol de paneles: row = lado a lado, column = arriba/abajo */
+.split { display: flex; flex: 1 1 0; min-width: 0; min-height: 0; }
+.split-row { flex-direction: row; }
+.split-column { flex-direction: column; }
+
+.pane {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 4px 2px 10px;
+}
+.pane .xterm { height: 100%; width: 100%; }
+
+/* xterm pinta el viewport de negro opaco; lo dejamos transparente
+   para que se vea el fondo translúcido (y el blur de la ventana). */
+.xterm .xterm-viewport { background-color: transparent !important; }
+
+/* Indicador sutil del panel con foco cuando hay varios */
+.pane.active::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+  display: none;
+}
+.tab-page.multiple-panes .pane.active::after { display: block; }
+
+/* ---------- Panel de ajustes ---------- */
+
+#settings-panel {
+  position: fixed;
+  top: 52px;
+  right: 12px;
+  z-index: 10;
+  width: 290px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 94%, var(--fg) 6%);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#settings-panel[hidden] { display: none; }
+
+#settings-panel h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+.field > span { color: var(--muted); }
+
+.field select,
+.field input[type="text"],
+.field input:not([type]) {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 80%, var(--fg) 20%);
+  color: var(--fg);
+  font-size: 12px;
+  outline: none;
+}
+.field select:focus, .field input:focus { border-color: var(--accent); }
+
+input[type="range"] { accent-color: var(--accent); width: 100%; }
+
+.field.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg);
+}
+.field.checkbox input { accent-color: var(--accent); }
+
+#settings-close {
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--hover);
+  color: var(--fg);
+  font-size: 12px;
+  cursor: default;
+}
+#settings-close:hover { background: color-mix(in srgb, var(--fg) 14%, transparent); }
