@@ -28,6 +28,10 @@
     }
     out.fontSize = Math.round(clampNumber(source.fontSize, 9, 28, defaults.fontSize));
     out.opacity = clampNumber(source.opacity, 0.1, 1, defaults.opacity);
+    out.padding = Math.round(clampNumber(source.padding, 0, 32, defaults.padding));
+    if (['block', 'bar', 'underline'].includes(source.cursorStyle)) {
+      out.cursorStyle = source.cursorStyle;
+    }
     for (const key of ['copyOnSelect', 'quitOnLastTab', 'macOptionIsMeta', 'verticalTabs']) {
       if (typeof source[key] === 'boolean') out[key] = source[key];
     }
@@ -45,7 +49,7 @@
     const b = removeLeaf(node.children[1], paneId);
     if (!a) return b;
     if (!b) return a;
-    return { type: 'split', direction: node.direction, children: [a, b] };
+    return { ...node, children: [a, b] };
   }
 
   function firstLeaf(node) {

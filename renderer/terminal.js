@@ -26,8 +26,10 @@ export function createPane(tab, onFocus) {
   const term = new Terminal({
     fontFamily: cssFontFamily(),
     fontSize: state.settings.fontSize,
-    lineHeight: 1.15,
+    lineHeight: 0.5,
+    letterSpacing: 1,
     cursorBlink: true,
+    cursorStyle: state.settings.cursorStyle,
     macOptionIsMeta: state.settings.macOptionIsMeta,
     allowTransparency: true,
     scrollback: 10000,
@@ -101,7 +103,22 @@ export function createPane(tab, onFocus) {
   // Option+flechas = navegar por palabras (ESC b / ESC f, como Terminal.app e iTerm2)
   // Option+⌫ = borrar palabra (ESC DEL)
   term.attachCustomKeyEventHandler((event) => {
-    if (event.type !== 'keydown' || !event.altKey || event.metaKey || event.ctrlKey) return true;
+    if (event.type !== 'keydown') return true;
+
+    // ⌘← / ⌘→ = beginning / end of the command line (Home / End), honoring
+    // the application cursor keys mode used by shells and full-screen apps.
+    if (event.metaKey && !event.altKey && !event.ctrlKey && !event.shiftKey
+      && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+      const appMode = term.modes.applicationCursorKeysMode;
+      const sequence = event.key === 'ArrowLeft'
+        ? (appMode ? '\x1bOH' : '\x1b[H')
+        : (appMode ? '\x1bOF' : '\x1b[F');
+      if (pane.ptyId) api.writePty(pane.ptyId, sequence);
+      event.preventDefault();
+      return false;
+    }
+
+    if (!event.altKey || event.metaKey || event.ctrlKey) return true;
     const sequence =
       event.key === 'ArrowLeft' ? '\x1bb' :
       event.key === 'ArrowRight' ? '\x1bf' :

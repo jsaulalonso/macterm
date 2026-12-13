@@ -4,6 +4,7 @@
   --fg: #cdd6f4;
   --accent: #89b4fa;
   --cursor: #f5e0dc;
+  --pane-padding: 8px;
   --border: color-mix(in srgb, var(--fg) 12%, transparent);
   --hover: color-mix(in srgb, var(--fg) 9%, transparent);
   --muted: color-mix(in srgb, var(--fg) 62%, transparent);
@@ -180,12 +181,35 @@ body.tabs-vertical #terminals { min-width: 0; }
 .split-row { flex-direction: row; }
 .split-column { flex-direction: column; }
 
+.split-divider {
+  flex: 0 0 5px;
+  position: relative;
+  z-index: 4;
+}
+.split-divider::after {
+  content: '';
+  position: absolute;
+  background: var(--border);
+  transition: background 0.12s ease;
+}
+.split-row > .split-divider { cursor: col-resize; }
+.split-row > .split-divider::after { top: 0; bottom: 0; left: 2px; width: 1px; }
+.split-column > .split-divider { cursor: row-resize; }
+.split-column > .split-divider::after { left: 0; right: 0; top: 2px; height: 1px; }
+.split-divider:hover::after,
+body.resizing .split-divider::after { background: var(--accent); }
+
+body.resizing { user-select: none; }
+body.resizing .pane { pointer-events: none; }
+body.resizing-col, body.resizing-col * { cursor: col-resize !important; }
+body.resizing-row, body.resizing-row * { cursor: row-resize !important; }
+
 .pane {
   position: relative;
   flex: 1 1 0;
   min-width: 0;
   min-height: 0;
-  padding: 8px 4px 2px 10px;
+  padding: var(--pane-padding);
 }
 .pane .xterm { height: 100%; width: 100%; }
 
@@ -207,8 +231,9 @@ body.tabs-vertical #terminals { min-width: 0; }
 
 /* Zoom: collapse the split wrappers so the active pane fills the tab. */
 .tab-page.pane-zoomed .split { display: contents; }
+.tab-page.pane-zoomed .split-divider { display: none; }
 .tab-page.pane-zoomed .pane:not(.zoomed) { display: none; }
-.tab-page.pane-zoomed .pane.zoomed { flex: 1 1 auto; width: 100%; height: 100%; }
+.tab-page.pane-zoomed .pane.zoomed { flex: 1 1 auto !important; width: 100%; height: 100%; }
 .tab-page.pane-zoomed .pane.active::after { display: none; }
 
 /* ---------- Panel de ajustes ---------- */

@@ -2,7 +2,7 @@
 import { DEFAULTS, dom, state, sanitizeSettings, clampNumber } from './state.js';
 import {
   applyChromeTheme, applyFontToAll, applyThemeToAllPanes,
-  applyOptionAsMeta, applyBlur,
+  applyOptionAsMeta, applyCursorStyle, applyBlur, applyPanePadding,
 } from './theme.js';
 import { scheduleFitAll } from './terminal.js';
 
@@ -14,6 +14,9 @@ const fontSizeInput = document.getElementById('font-size');
 const fontSizeValue = document.getElementById('font-size-value');
 const opacityInput = document.getElementById('opacity');
 const opacityValue = document.getElementById('opacity-value');
+const paddingInput = document.getElementById('padding');
+const paddingValue = document.getElementById('padding-value');
+const cursorStyleSelect = document.getElementById('cursor-style');
 const copyOnSelectInput = document.getElementById('copy-on-select');
 const quitOnLastTabInput = document.getElementById('quit-on-last-tab');
 const optionAsMetaInput = document.getElementById('option-as-meta');
@@ -75,7 +78,9 @@ export function applyAllSettings() {
   applyThemeToAllPanes();
   applyFontToAll();
   applyOptionAsMeta();
+  applyCursorStyle();
   applyBlur();
+  applyPanePadding();
   applyTabLayout();
 }
 
@@ -91,6 +96,9 @@ export function syncSettingsControls() {
   fontSizeValue.textContent = String(state.settings.fontSize);
   opacityInput.value = String(Math.round(state.settings.opacity * 100));
   opacityValue.textContent = String(Math.round(state.settings.opacity * 100));
+  paddingInput.value = String(state.settings.padding);
+  paddingValue.textContent = String(state.settings.padding);
+  cursorStyleSelect.value = state.settings.cursorStyle;
   copyOnSelectInput.checked = state.settings.copyOnSelect;
   quitOnLastTabInput.checked = state.settings.quitOnLastTab;
   optionAsMetaInput.checked = state.settings.macOptionIsMeta;
@@ -143,6 +151,20 @@ export function initSettingsUI() {
     applyBlur();
   });
   opacityInput.addEventListener('change', saveSettings);
+
+  paddingInput.addEventListener('input', () => {
+    state.settings.padding = clampNumber(paddingInput.value, 0, 32, DEFAULTS.padding);
+    paddingValue.textContent = String(state.settings.padding);
+    applyPanePadding();
+    scheduleFitAll();
+  });
+  paddingInput.addEventListener('change', saveSettings);
+
+  cursorStyleSelect.addEventListener('change', () => {
+    state.settings.cursorStyle = cursorStyleSelect.value;
+    applyCursorStyle();
+    saveSettings();
+  });
 
   copyOnSelectInput.addEventListener('change', () => {
     state.settings.copyOnSelect = copyOnSelectInput.checked;

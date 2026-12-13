@@ -73,12 +73,24 @@ export function applyThemeToAllPanes() {
   }
 }
 
+export function applyCursorStyle() {
+  for (const tab of state.tabs.values()) {
+    for (const pane of tab.panes.values()) {
+      if (!pane.closed) pane.term.options.cursorStyle = state.settings.cursorStyle;
+    }
+  }
+}
+
 export function applyOptionAsMeta() {
   for (const tab of state.tabs.values()) {
     for (const pane of tab.panes.values()) {
       if (!pane.closed) pane.term.options.macOptionIsMeta = state.settings.macOptionIsMeta;
     }
   }
+}
+
+export function applyPanePadding() {
+  document.documentElement.style.setProperty('--pane-padding', `${state.settings.padding}px`);
 }
 
 export function applyBlur() {

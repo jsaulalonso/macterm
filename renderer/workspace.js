@@ -57,12 +57,68 @@ function buildLayoutNode(tab, node) {
       console.warn('Layout references a missing pane:', node.paneId);
       return document.createElement('div');
     }
+    // The parent split sets the real value; avoid leaking it into a new layout.
+    pane.element.style.flexGrow = '';
     return pane.element;
   }
+
   const el = document.createElement('div');
   el.className = 'split ' + (node.direction === 'row' ? 'split-row' : 'split-column');
-  el.append(buildLayoutNode(tab, node.children[0]), buildLayoutNode(tab, node.children[1]));
+
+  const first = buildLayoutNode(tab, node.children[0]);
+  const second = buildLayoutNode(tab, node.children[1]);
+  const ratio = typeof node.ratio === 'number' ? node.ratio : 0.5;
+  first.style.flexGrow = String(ratio);
+  second.style.flexGrow = String(1 - ratio);
+
+  const divider = document.createElement('div');
+  divider.className = 'split-divider';
+  divider.title = 'Drag to resize';
+  divider.addEventListener('mousedown', (event) => {
+    startSplitDrag(event, node, el, first, second);
+  });
+  divider.addEventListener('dblclick', () => {
+    node.ratio = 0.5;
+    first.style.flexGrow = '0.5';
+    second.style.flexGrow = '0.5';
+    scheduleFitAll();
+  });
+
+  el.append(first, divider, second);
   return el;
+}
+
+function startSplitDrag(event, node, container, first, second) {
+  if (event.button !== 0) return;
+  event.preventDefault();
+
+  const rect = container.getBoundingClientRect();
+  const horizontal = node.direction === 'row';
+  const total = horizontal ? rect.width : rect.height;
+  if (total <= 0) return;
+
+  document.body.classList.add('resizing', horizontal ? 'resizing-col' : 'resizing-row');
+
+  const onMove = (moveEvent) => {
+    const position = horizontal ? moveEvent.clientX - rect.left : moveEvent.clientY - rect.top;
+    const ratio = Math.min(0.9, Math.max(0.1, position / total));
+    node.ratio = ratio;
+    first.style.flexGrow = String(ratio);
+    second.style.flexGrow = String(1 - ratio);
+    scheduleFitAll();
+  };
+
+  const onUp = () => {
+    window.removeEventListener('mousemove', onMove);
+    window.removeEventListener('mouseup', onUp);
+    window.removeEventListener('blur', onUp);
+    document.body.classList.remove('resizing', 'resizing-col', 'resizing-row');
+    scheduleFitAll();
+  };
+
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onUp);
+  window.addEventListener('blur', onUp);
 }
 
 function relayout(tab) {
@@ -290,6 +346,7 @@ export async function splitActivePane(direction) {
   tab.layout = replaceLeaf(tab.layout, active.id, {
     type: 'split',
     direction,
+    ratio: 0.5,
     children: [
       { type: 'leaf', paneId: active.id },
       { type: 'leaf', paneId: pane.id },

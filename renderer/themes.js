@@ -84,6 +84,18 @@ const THEMES = {
       '#002b36', '#cb4b16', '#586e75', '#657b83', '#839496', '#6c71c4', '#93a1a1', '#fdf6e3',
     ],
   },
+  hypest: {
+    label: 'Hypest (dark)',
+    dark: true,
+    background: '#222222',
+    foreground: '#ffffff',
+    cursor: '#0095ff',
+    selectionBackground: 'rgba(0, 149, 255, 0.2)',
+    palette: [
+      '#222222', '#ff3b30', '#00cb24', '#ffa600', '#0095ff', '#ef338e', '#11b5ff', '#ffffff',
+      '#aaaaaa', '#ff3b30', '#00cb24', '#ffa600', '#0095ff', '#ef338e', '#11b5ff', '#eeeeee',
+    ],
+  },
   'solarized-light': {
     label: 'Solarized light',
     dark: false,
