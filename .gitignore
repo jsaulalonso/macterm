@@ -4,4 +4,3 @@ build/
 smoke.log
 smoke.pid
 .DS_Store
-package-lock.json
