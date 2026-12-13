@@ -20,6 +20,12 @@ const PTY_PREFIX = globalThis.crypto && typeof crypto.randomUUID === 'function'
 export function createPane(tab, onFocus) {
   const element = document.createElement('div');
   element.className = 'pane';
+  // xterm is opened into an unpadded host: the fit addon measures the
+  // terminal's parent and ignores that parent's padding, so padding must
+  // live one level above it.
+  const host = document.createElement('div');
+  host.className = 'terminal-host';
+  element.appendChild(host);
   // Se conecta al DOM antes de abrir xterm para que calcule dimensiones.
   tab.container.appendChild(element);
 
@@ -47,7 +53,7 @@ export function createPane(tab, onFocus) {
     if (event.metaKey) api.openExternal(uri);
   }));
 
-  term.open(element);
+  term.open(host);
 
   const pane = {
     id: String(state.nextPaneId++),
@@ -58,6 +64,7 @@ export function createPane(tab, onFocus) {
     searchAddon,
     webglAddon: null,
     element,
+    host,
     observer: null,
     resizeDisposable: null,
     title: 'Terminal',
@@ -138,7 +145,7 @@ export function createPane(tab, onFocus) {
       requestAnimationFrame(() => fitPane(pane));
     }
   });
-  pane.observer.observe(element);
+  pane.observer.observe(host);
 
   return pane;
 }
@@ -215,7 +222,7 @@ export function destroyPane(pane) {
 }
 
 export function fitPane(pane) {
-  if (!pane || pane.closed || !pane.element.isConnected) return;
+  if (!pane || pane.closed || !pane.host.isConnected) return;
   try { pane.fitAddon.fit(); } catch { /* sin dimensiones */ }
 }
 

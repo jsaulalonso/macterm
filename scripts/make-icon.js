@@ -12,43 +12,23 @@ const HTML = `<!doctype html>
   .icon {
     position: absolute; inset: 100px;
     border-radius: 190px;
-    background:
-      radial-gradient(120% 100% at 20% 0%, rgba(137,180,250,.28), transparent 55%),
-      linear-gradient(160deg, #232338 0%, #11111b 62%, #0a0a11 100%);
-    box-shadow: inset 0 3px 0 rgba(255,255,255,.14), inset 0 -3px 0 rgba(0,0,0,.55);
+    background: #11111b;
     display: flex; align-items: center; justify-content: center;
   }
-  .window {
-    width: 560px; height: 380px;
-    border-radius: 28px;
-    background: rgba(255,255,255,.055);
-    border: 1.5px solid rgba(255,255,255,.14);
-    box-shadow: 0 34px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.10);
-    padding: 28px 32px;
-    display: flex; flex-direction: column;
-  }
-  .dots { display: flex; gap: 15px; }
-  .dot { width: 21px; height: 21px; border-radius: 50%; }
-  .red { background: #f38ba8; } .yellow { background: #f9e2af; } .green { background: #a6e3a1; }
+  .dots { position: absolute; top: 82px; left: 92px; display: flex; gap: 24px; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; background: #cdd6f4; }
   .body {
-    flex: 1; display: flex; align-items: center; padding-left: 12px;
-    font-family: Menlo, monospace; font-size: 148px; line-height: 1;
+    display: flex; align-items: center; gap: 24px;
+    font-family: Menlo, monospace; font-size: 300px; line-height: 1;
     color: #cdd6f4;
   }
-  .chev { color: #a6e3a1; font-weight: bold; }
-  .cursor {
-    width: 72px; height: 146px; margin-left: 26px;
-    background: linear-gradient(180deg, #89b4fa, #74a8f7);
-    border-radius: 8px; box-shadow: 0 0 26px rgba(137,180,250,.55);
-  }
+  .cursor { width: 150px; height: 300px; border-radius: 10px; background: #cdd6f4; }
 </style>
 </head>
 <body>
   <div class="icon">
-    <div class="window">
-      <div class="dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-      <div class="body"><span class="chev">&gt;</span><div class="cursor"></div></div>
-    </div>
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    <div class="body"><span>&gt;</span><div class="cursor"></div></div>
   </div>
 </body>
 </html>`;
