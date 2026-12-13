@@ -7,7 +7,7 @@
     "test": "node --test test/",
     "start": "env -u EDITOR electron .",
     "rebuild": "electron-rebuild -f -w node-pty",
-    "package": "electron-builder --mac && codesign --force --deep --sign - dist/mac-arm64/macterm.app"
+    "package": "install-electron && electron-builder --mac && codesign --force --deep --sign - dist/mac-arm64/macterm.app"
   },
   "engines": {
     "node": ">=20"
