@@ -10,7 +10,7 @@ Terminal nativa para macOS construida con **Electron + xterm.js + node-pty**.
 - **Temas**: 8 incluidos (macterm oscuro/claro, Dracula, Nord, Tokyo Night, Gruvbox, Solarized oscuro/claro).
 - **Personalización**: familia y tamaño de fuente (⌘+ / ⌘− / ⌘0, o desde Ajustes con ⌘,), opacidad del fondo (10–100 %) con desenfoque opcional, y opción de usar Option como Meta (⌥ = ESC) para poder escribir caracteres compuestos como \| @ # con teclados que los requieren.
 - **Copiar al seleccionar**: copia la selección al portapapeles automáticamente (activable).
-- **Detalles**: título de pestaña según el título del shell, enlaces clicables, scrollback de 10 000 líneas, ⌘K limpia la pantalla.
+- **Detalles**: título de pestaña según el título del shell, enlaces clicables (⌘+click los abre en el navegador por defecto), scrollback de 10 000 líneas, ⌘K limpia la pantalla.
 - Los ajustes se guardan en `localStorage`.
 
 ## Empaquetar como .app

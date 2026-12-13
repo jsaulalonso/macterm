@@ -8,9 +8,11 @@ const DEFAULTS = {
   quitOnLastTab: true,
   opacity: 1,
   macOptionIsMeta: false,
-  blur: true,
   verticalTabs: false,
 };
+
+// El blur no es configurable: con la ventana translúcida se usa el estilo HUD.
+const BLUR_MATERIAL = 'hud';
 
 const settings = { ...DEFAULTS, ...loadSettings() };
 
@@ -258,7 +260,10 @@ function createPane(tab) {
 
   const fitAddon = new FitAddon.FitAddon();
   term.loadAddon(fitAddon);
-  term.loadAddon(new WebLinksAddon.WebLinksAddon());
+  // ⌘+click sobre un enlace lo abre en el navegador por defecto.
+  term.loadAddon(new WebLinksAddon.WebLinksAddon((event, uri) => {
+    if (event.metaKey) api.openExternal(uri);
+  }));
   term.open(element);
 
   const pane = {
@@ -423,7 +428,6 @@ const opacityValue = document.getElementById('opacity-value');
 const copyOnSelectInput = document.getElementById('copy-on-select');
 const quitOnLastTabInput = document.getElementById('quit-on-last-tab');
 const optionAsMetaInput = document.getElementById('option-as-meta');
-const blurBackgroundInput = document.getElementById('blur-background');
 const verticalTabsInput = document.getElementById('vertical-tabs');
 
 for (const [key, theme] of Object.entries(THEMES)) {
@@ -443,7 +447,6 @@ function syncSettingsControls() {
   copyOnSelectInput.checked = settings.copyOnSelect;
   quitOnLastTabInput.checked = settings.quitOnLastTab;
   optionAsMetaInput.checked = settings.macOptionIsMeta;
-  blurBackgroundInput.checked = settings.blur;
   verticalTabsInput.checked = settings.verticalTabs;
 }
 
@@ -470,8 +473,8 @@ fontSizeInput.addEventListener('input', () => {
 });
 
 function applyBlur() {
-  // El blur solo tiene sentido cuando la ventana es translúcida.
-  api.setVibrancy(settings.blur && settings.opacity < 1);
+  // Blur fijo en estilo HUD cuando la ventana es translúcida; el único ajuste es la opacidad.
+  api.setVibrancy(settings.opacity < 1 ? BLUR_MATERIAL : null);
 }
 
 opacityInput.addEventListener('input', () => {
@@ -511,12 +514,6 @@ function applyTabLayout() {
 verticalTabsInput.addEventListener('change', () => {
   settings.verticalTabs = verticalTabsInput.checked;
   applyTabLayout();
-  saveSettings();
-});
-
-blurBackgroundInput.addEventListener('change', () => {
-  settings.blur = blurBackgroundInput.checked;
-  applyBlur();
   saveSettings();
 });
 

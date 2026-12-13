@@ -89,11 +89,21 @@ ipcMain.on('pty:resize', (_event, id, cols, rows) => {
   }
 });
 
+ipcMain.on('shell:open-external', (_event, url) => {
+  if (typeof url === 'string' && /^https?:\/\//i.test(url)) shell.openExternal(url);
+});
+
 ipcMain.on('app:quit', () => app.quit());
 
-ipcMain.on('window:set-vibrancy', (event, enabled) => {
+const VIBRANCY_MATERIALS = new Set([
+  'appearance-based', 'titlebar', 'selection', 'menu', 'popover', 'sidebar', 'header',
+  'sheet', 'window', 'hud', 'fullscreen-ui', 'tooltip', 'content', 'under-window', 'under-page',
+]);
+
+ipcMain.on('window:set-vibrancy', (event, material) => {
   const win = BrowserWindow.fromWebContents(event.sender);
-  if (win) win.setVibrancy(enabled ? 'under-window' : null);
+  if (!win) return;
+  win.setVibrancy(typeof material === 'string' && VIBRANCY_MATERIALS.has(material) ? material : null);
 });
 
 ipcMain.on('clipboard:write', (_event, text) => {

@@ -245,3 +245,4 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
   cursor: default;
 }
 #settings-close:hover { background: color-mix(in srgb, var(--fg) 14%, transparent); }
+body.tabs-vertical #settings-panel { top: auto; right: auto; left: 218px; bottom: 12px; }

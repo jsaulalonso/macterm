@@ -7,7 +7,8 @@ contextBridge.exposeInMainWorld('terminalAPI', {
   killPty: (id) => ipcRenderer.send('pty:kill', id),
   writeClipboard: (text) => ipcRenderer.send('clipboard:write', text),
   quitApp: () => ipcRenderer.send('app:quit'),
-  setVibrancy: (enabled) => ipcRenderer.send('window:set-vibrancy', enabled),
+  openExternal: (url) => ipcRenderer.send('shell:open-external', url),
+  setVibrancy: (material) => ipcRenderer.send('window:set-vibrancy', material),
   onPtyData: (cb) => ipcRenderer.on('pty:data', (_event, id, data) => cb(id, data)),
   onPtyExit: (cb) => ipcRenderer.on('pty:exit', (_event, id, code) => cb(id, code)),
 });
