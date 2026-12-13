@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img alt="macOS" src="https://img.shields.io/badge/platform-macOS-black?logo=apple&logoColor=white" />
-  <img alt="Electron 45" src="https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white" />
-  <img alt="Node >= 20" src="https://img.shields.io/badge/Node-%3E%3D20-339933?logo=node.js&logoColor=white" />
+  <img alt="macOS" src="https://img.shields.io/badge/platform-macOS-black?logo=apple&amp;logoColor=white" />
+  <img alt="Electron 45" src="https://img.shields.io/badge/Electron-45-47848F?logo=electron&amp;logoColor=white" />
+  <img alt="Node 20+" src="https://img.shields.io/badge/Node-%3E%3D20-339933?logo=node.js&amp;logoColor=white" />
   <img alt="License ISC" src="https://img.shields.io/badge/license-ISC-blue" />
 </p>
 
