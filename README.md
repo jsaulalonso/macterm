@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/icon-1024.png" width="112" alt="Icono de macterm" />
+  <img src="assets/icon-1024.png" width="112" alt="macterm icon" />
 </p>
 
 <h1 align="center">macterm</h1>
 
 <p align="center">
-  Una terminal nativa para macOS construida con Electron, xterm.js y node-pty.
+  A native macOS terminal built with Electron, xterm.js and node-pty.
 </p>
 
 <p align="center">
@@ -15,110 +15,110 @@
   <img alt="License ISC" src="https://img.shields.io/badge/license-ISC-blue" />
 </p>
 
-## ¿Por qué macterm?
+## Why macterm?
 
-macterm está pensada para quien quiere una terminal de macOS con pestañas, paneles
-divididos, búsqueda y temas, sin renunciar a las cosas que hacen útil una terminal:
-enlaces clicables, portapapeles, `⌥` como Meta, control de flujo para salidas grandes
-y un renderer WebGL cuando está disponible.
+macterm is for people who want a macOS terminal with tabs, split panes, search
+and themes without giving up the things that make a terminal useful: clickable
+links, clipboard support, `⌥` as Meta, flow control for large output and a WebGL
+renderer when available.
 
-## Características
+## Features
 
 ### Terminal
 
-- xterm.js con renderer WebGL (con fallback automático si no está disponible).
-- Control de flujo entre el PTY y el renderer para que `yes`, `cat` de archivos
-  enormes o logs intensos no bloqueen la interfaz.
-- Scrollback de 10 000 líneas, selección, copiar al seleccionar y enlaces
-  clicables (`⌘` + clic abre en el navegador por defecto).
-- Menú contextual con copiar, pegar, seleccionar todo, abrir enlace, limpiar y
-  acciones de pestañas/paneles.
+- xterm.js with a WebGL renderer (automatic fallback when unavailable).
+- Flow control between the PTY and the renderer so `yes`, huge `cat` output or
+  noisy logs do not lock up the UI.
+- 10,000 lines of scrollback, selection, copy-on-select and clickable links
+  (`⌘` + click opens them in your default browser).
+- Context menu with copy, paste, select all, open link, clear and tab/pane
+  actions.
 
-### Ventanas, pestañas y paneles
+### Windows, tabs and panes
 
-- Varias ventanas (`⌘N`) con ajustes compartidos.
-- Pestañas (`⌘T`, `⌘1`–`⌘9`) que se pueden **arrastrar para reordenar**,
-  **renombrar** y desplazar con la rueda cuando hay muchas.
-- Paneles divididos: `⌘D` a la derecha y `⌘⇧D` abajo.
-- Navegación entre paneles con `⌘⌥←/→/↑/↓` y **zoom** del panel activo con `⌘⇧Enter`.
-- Al salir del shell se cierra el panel; al cerrar la última pestaña se puede
-  cerrar la ventana o salir de la app (configurable en Ajustes).
+- Multiple windows (`⌘N`) sharing the same settings.
+- Tabs (`⌘T`, `⌘1`–`⌘9`) that can be **dragged to reorder**, **renamed** and
+  wheel-scrolled when there are many.
+- Split panes: `⌘D` to the right and `⌘⇧D` below.
+- Pane navigation with `⌘⌥←/→/↑/↓` and **zoom** of the active pane with
+  `⌘⇧Enter`.
+- A pane closes when its shell exits; closing the last tab can close the window
+  or quit the app (configurable in Settings).
 
-### Apariencia
+### Appearance
 
-- 8 temas incluidos: macterm oscuro/claro, Dracula, Nord, Tokyo Night,
-  Gruvbox y Solarized oscuro/claro.
-- Familia y tamaño de fuente, opacidad del fondo con desenfoque y opción de
-  usar `⌥` como Meta para escribir caracteres compuestos como `|`, `@` o `#`.
-- La barra de pestañas comparte el fondo de la terminal; el panel de ajustes y el
-  buscador se mantienen opacos para que siempre sean legibles.
+- 8 built-in themes: macterm dark/light, Dracula, Nord, Tokyo Night, Gruvbox and
+  Solarized dark/light.
+- Font family and size, background opacity with blur, and an option to use `⌥`
+  as Meta so you can type composed characters such as `|`, `@` or `#`.
+- The tab bar shares the terminal background; the settings panel and find bar
+  stay opaque so they are always readable.
 
-### Búsqueda y ajustes
+### Search and settings
 
-- Búsqueda en la terminal con `⌘F`, siguiente/anterior con `⌘G` / `⌘⇧G`.
-- Los ajustes se guardan en `settings.json` dentro de
-  `app.getPath('userData')` y se sincronizan en vivo entre ventanas.
+- In-terminal search with `⌘F`, next/previous with `⌘G` / `⌘⇧G`.
+- Settings are stored in `settings.json` under `app.getPath('userData')` and
+  synced live across windows.
 
-## Atajos de teclado
+## Keyboard shortcuts
 
-| Acción | Atajo |
+| Action | Shortcut |
 | --- | --- |
-| Nueva ventana | `⌘N` |
-| Nueva pestaña | `⌘T` |
-| Cerrar pestaña o panel | `⌘W` |
-| Cerrar ventana | `⌘⇧W` |
-| Ir a la pestaña 1–9 | `⌘1` … `⌘9` |
-| Renombrar pestaña | `⌘⇧R` |
-| Dividir a la derecha | `⌘D` |
-| Dividir abajo | `⌘⇧D` |
-| Enfocar panel izquierda/derecha/arriba/abajo | `⌘⌥←/→/↑/↓` |
-| Zoom del panel activo | `⌘⇧Enter` |
-| Buscar | `⌘F` |
-| Siguiente / anterior resultado | `⌘G` / `⌘⇧G` |
-| Limpiar terminal | `⌘K` |
-| Aumentar / reducir / restablecer fuente | `⌘=` (`⌘+`) / `⌘−` / `⌘0` |
-| Ajustes | `⌘,` |
+| New window | `⌘N` |
+| New tab | `⌘T` |
+| Close tab or pane | `⌘W` |
+| Close window | `⌘⇧W` |
+| Go to tab 1–9 | `⌘1` … `⌘9` |
+| Rename tab | `⌘⇧R` |
+| Split right | `⌘D` |
+| Split down | `⌘⇧D` |
+| Focus pane left/right/up/down | `⌘⌥←/→/↑/↓` |
+| Zoom active pane | `⌘⇧Enter` |
+| Find | `⌘F` |
+| Next / previous match | `⌘G` / `⌘⇧G` |
+| Clear terminal | `⌘K` |
+| Increase / decrease / reset font size | `⌘=` (`⌘+`) / `⌘−` / `⌘0` |
+| Settings | `⌘,` |
 
-## Instalación
+## Installation
 
-### Requisitos
+### Requirements
 
 - macOS
-- Node.js 20 o superior
+- Node.js 20 or newer
 - npm
 
-### Ejecutar en desarrollo
+### Run in development
 
-Desde la raíz del proyecto:
+From the project root:
 
 ```bash
 npm install
-npm run rebuild   # recompila node-pty contra el ABI de Electron
+npm run rebuild   # rebuilds node-pty against Electron's ABI
 npm start
 ```
 
-> **Nota:** con npm 11+ los scripts de instalación de `node-pty` están bloqueados
-> por defecto. Si `npm install` lo indica, ejecuta
-> `npm install-scripts approve node-pty` y luego `npm rebuild node-pty`.
+> **Note:** with npm 11+ the `node-pty` install scripts are blocked by default.
+> If `npm install` says so, run `npm install-scripts approve node-pty` and then
+> `npm rebuild node-pty`.
 
-### Empaquetar como app
+### Package as an app
 
 ```bash
 npm run package
 ```
 
-Genera `dist/mac-arm64/macterm.app` con `electron-builder` (asar activado y
-`node-pty` desempaquetado) y le aplica una firma ad-hoc.
+This produces `dist/mac-arm64/macterm.app` with `electron-builder` (asar
+enabled and `node-pty` unpacked) and applies an ad-hoc signature.
 
-Ábrela con doble clic o con:
+Open it by double-clicking it, or with:
 
 ```bash
 open dist/mac-arm64/macterm.app
 ```
 
-> La app no está firmada ni notarizada, así que Gatekeeper puede pedir
-> confirmación la primera vez (clic derecho → Abrir, o Ajustes de Privacidad y
-> Seguridad).
+> The app is not signed or notarized, so Gatekeeper may ask for confirmation the
+> first time (right-click → Open, or Privacy & Security settings).
 
 ## Tests
 
@@ -126,58 +126,57 @@ open dist/mac-arm64/macterm.app
 npm test   # node --test test/
 ```
 
-La lógica pura (árbol de paneles y validación de ajustes) vive en
-`renderer/core.js` y se prueba sin necesidad de Electron.
+Pure logic (the pane tree and settings validation) lives in `renderer/core.js`
+and is tested without Electron.
 
-## Arquitectura
+## Architecture
 
 ```text
-main.js                 Proceso principal: ventanas, menús, PTYs y ajustes
-preload.js              Puente seguro (contextBridge) hacia el renderer
+main.js                 Main process: windows, menus, PTYs and settings
+preload.js              Secure bridge (contextBridge) to the renderer
 renderer/
-  app.js                Punto de entrada del renderer
-  state.js              Estado compartido y referencias al DOM
-  theme.js              Temas, fuentes y apariencia de la ventana
-  terminal.js           Creación de panes xterm, fit y flujo de datos del PTY
-  workspace.js          Pestañas, árbol de paneles, splits, zoom y navegación
-  settings.js           Persistencia de ajustes y panel de configuración
-  find.js               Buscador de la terminal
-  menu.js               Acciones del menú nativo y menú contextual
-  core.js               Lógica pura (layout y sanitización de ajustes)
+  app.js                Renderer entry point
+  state.js              Shared state and DOM references
+  theme.js              Themes, fonts and window appearance
+  terminal.js           xterm pane creation, fit and PTY data flow
+  workspace.js          Tabs, pane tree, splits, zoom and navigation
+  settings.js           Settings persistence and settings panel
+  find.js               In-terminal search
+  menu.js               Native menu and context-menu actions
+  core.js               Pure logic (layout and settings sanitization)
 test/
-  core.test.js          Tests de la lógica pura
+  core.test.js          Tests for the pure logic
 ```
 
-El renderer usa módulos ES; `main.js` y `preload.js` usan CommonJS.
+The renderer uses ES modules; `main.js` and `preload.js` use CommonJS.
 
-## Ajustes
+## Settings
 
-Se guardan en:
+Stored at:
 
 ```text
 ~/Library/Application Support/macterm/settings.json
 ```
 
-El proceso principal es el dueño del archivo y comparte los cambios entre todas
-las ventanas abiertas.
+The main process owns the file and shares changes with every open window.
 
-## Solución de problemas
+## Troubleshooting
 
-- **La app no arranca y ya hay otra instancia abierta:** macterm usa una sola
-  instancia por directorio de usuario. Al abrir otra copia se enfoca la ventana
-  existente; cierra la instancia anterior si quieres ejecutar la nueva build.
-- **`node-pty` falla al cargar:** vuelve a ejecutar `npm run rebuild` después de
-  cambiar de versión de Electron.
-- **Gatekeeper bloquea la app empaquetada:** ábrela con clic derecho → Abrir, o
-  revisa Ajustes de Privacidad y Seguridad.
+- **The app won't start and another instance is already running:** macterm uses
+  a single instance per user data directory. Opening another copy focuses the
+  existing window; quit the previous instance if you want to run the new build.
+- **`node-pty` fails to load:** run `npm run rebuild` again after changing the
+  Electron version.
+- **Gatekeeper blocks the packaged app:** open it with right-click → Open, or
+  check Privacy & Security settings.
 
-## Limitaciones conocidas
+## Known limitations
 
-- Pensada y empaquetada para macOS (arm64).
-- Sin firma de desarrollador ni notarización.
-- No restaura pestañas ni directorios de trabajo al reiniciar.
-- Sin actualizaciones automáticas.
+- Designed and packaged for macOS (arm64).
+- No developer signing or notarization.
+- Tabs and working directories are not restored after a restart.
+- No automatic updates.
 
-## Licencia
+## License
 
 ISC.
