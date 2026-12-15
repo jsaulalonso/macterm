@@ -53,6 +53,8 @@ export function applyChromeTheme() {
   style.setProperty('--fg', t.foreground);
   style.setProperty('--accent', t.palette[4]);
   style.setProperty('--cursor', t.cursor);
+  // Native controls (checkbox, select popup, scrollbars) follow the theme.
+  style.colorScheme = t.dark ? 'dark' : 'light';
 }
 
 export function applyFontToAll() {
@@ -94,6 +96,8 @@ export function applyPanePadding() {
 }
 
 export function applyBlur() {
-  // Blur fijo en estilo HUD cuando la ventana es translúcida; el único ajuste es la opacidad.
-  api.setVibrancy(state.settings.opacity < 1 ? BLUR_MATERIAL : null);
+  // Blur only applies to a translucent window, and only when explicitly enabled:
+  // forcing vibrancy on every opacity change made the window look grey.
+  const blur = state.settings.blurBackground && state.settings.opacity < 1;
+  api.setVibrancy(blur ? BLUR_MATERIAL : null);
 }

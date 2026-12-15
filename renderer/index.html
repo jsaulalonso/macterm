@@ -27,75 +27,89 @@
   <main id="terminals"></main>
 
   <aside id="settings-panel" hidden>
-    <h2>Settings</h2>
+    <header class="panel-header">
+      <h2>Settings</h2>
+      <button id="settings-close" title="Close (Esc)">×</button>
+    </header>
 
-    <label class="field">
-      <span>Theme</span>
-      <select id="theme-select"></select>
-    </label>
+    <section class="panel-section">
+      <h3>Appearance</h3>
 
-    <label class="field">
-      <span>Font</span>
-      <input id="font-family" list="font-list" placeholder="Menlo" spellcheck="false" />
-      <datalist id="font-list">
-        <option value="SF Mono"></option>
-        <option value="Menlo"></option>
-        <option value="Monaco"></option>
-        <option value="JetBrains Mono"></option>
-        <option value="Fira Code"></option>
-        <option value="Cascadia Code"></option>
-        <option value="Hack"></option>
-        <option value="IBM Plex Mono"></option>
-        <option value="Source Code Pro"></option>
-        <option value="Courier New"></option>
-      </datalist>
-    </label>
+      <label class="field">
+        <span>Theme</span>
+        <select id="theme-select"></select>
+      </label>
 
-    <label class="field">
-      <span>Font size <output id="font-size-value">13</output> px</span>
-      <input id="font-size" type="range" min="9" max="28" step="1" />
-    </label>
+      <label class="field">
+        <span>Font</span>
+        <input id="font-family" list="font-list" placeholder="Menlo" spellcheck="false" />
+        <datalist id="font-list">
+          <option value="SF Mono"></option>
+          <option value="Menlo"></option>
+          <option value="Monaco"></option>
+          <option value="JetBrains Mono"></option>
+          <option value="Fira Code"></option>
+          <option value="Cascadia Code"></option>
+          <option value="Hack"></option>
+          <option value="IBM Plex Mono"></option>
+          <option value="Source Code Pro"></option>
+          <option value="Courier New"></option>
+        </datalist>
+      </label>
 
-    <label class="field">
-      <span>Opacity <output id="opacity-value">100</output> %</span>
-      <input id="opacity" type="range" min="10" max="100" step="1" />
-    </label>
+      <label class="field">
+        <span>Font size <output id="font-size-value">13</output> px</span>
+        <input id="font-size" type="range" min="9" max="28" step="1" />
+      </label>
 
-    <label class="field">
-      <span>Terminal padding <output id="padding-value">8</output> px</span>
-      <input id="padding" type="range" min="0" max="32" step="1" />
-    </label>
+      <label class="field">
+        <span>Background opacity <output id="opacity-value">100</output>%</span>
+        <input id="opacity" type="range" min="10" max="100" step="1" />
+      </label>
 
-    <label class="field">
-      <span>Cursor</span>
-      <select id="cursor-style">
-        <option value="block">Block</option>
-        <option value="bar">Line</option>
-        <option value="underline">Underline</option>
-      </select>
-    </label>
+      <label class="field checkbox">
+        <input id="blur-background" type="checkbox" />
+        <span>Blur behind the window (only below 100% opacity)</span>
+      </label>
 
-    <label class="field checkbox">
-      <input id="vertical-tabs" type="checkbox" />
-      <span>Vertical tabs (left sidebar)</span>
-    </label>
+      <label class="field">
+        <span>Terminal padding <output id="padding-value">8</output> px</span>
+        <input id="padding" type="range" min="0" max="32" step="1" />
+      </label>
 
-    <label class="field checkbox">
-      <input id="copy-on-select" type="checkbox" />
-      <span>Copy on select</span>
-    </label>
+      <label class="field">
+        <span>Cursor</span>
+        <select id="cursor-style">
+          <option value="block">Block</option>
+          <option value="bar">Line</option>
+          <option value="underline">Underline</option>
+        </select>
+      </label>
+    </section>
 
-    <label class="field checkbox">
-      <input id="quit-on-last-tab" type="checkbox" />
-      <span>Quit app when the last tab closes</span>
-    </label>
+    <section class="panel-section">
+      <h3>Behavior</h3>
 
-    <label class="field checkbox">
-      <input id="option-as-meta" type="checkbox" />
-      <span>Use Option as Meta (⌥ = ESC; turn off to type | @ # with ⌥)</span>
-    </label>
+      <label class="field checkbox">
+        <input id="vertical-tabs" type="checkbox" />
+        <span>Vertical tabs (left sidebar)</span>
+      </label>
 
-    <button id="settings-close">Close</button>
+      <label class="field checkbox">
+        <input id="copy-on-select" type="checkbox" />
+        <span>Copy on select</span>
+      </label>
+
+      <label class="field checkbox">
+        <input id="quit-on-last-tab" type="checkbox" />
+        <span>Quit app when the last tab closes</span>
+      </label>
+
+      <label class="field checkbox">
+        <input id="option-as-meta" type="checkbox" />
+        <span>Use Option as Meta (⌥ = ESC; turn off to type | @ # with ⌥)</span>
+      </label>
+    </section>
   </aside>
 
   <script src="../node_modules/@xterm/xterm/lib/xterm.js"></script>

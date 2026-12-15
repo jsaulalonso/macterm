@@ -10,6 +10,7 @@ export const DEFAULTS = {
   copyOnSelect: true,
   quitOnLastTab: true,
   opacity: 1,
+  blurBackground: false,
   padding: 8,
   cursorStyle: 'block',
   macOptionIsMeta: false,

@@ -14,6 +14,7 @@ const fontSizeInput = document.getElementById('font-size');
 const fontSizeValue = document.getElementById('font-size-value');
 const opacityInput = document.getElementById('opacity');
 const opacityValue = document.getElementById('opacity-value');
+const blurBackgroundInput = document.getElementById('blur-background');
 const paddingInput = document.getElementById('padding');
 const paddingValue = document.getElementById('padding-value');
 const cursorStyleSelect = document.getElementById('cursor-style');
@@ -96,6 +97,7 @@ export function syncSettingsControls() {
   fontSizeValue.textContent = String(state.settings.fontSize);
   opacityInput.value = String(Math.round(state.settings.opacity * 100));
   opacityValue.textContent = String(Math.round(state.settings.opacity * 100));
+  blurBackgroundInput.checked = state.settings.blurBackground;
   paddingInput.value = String(state.settings.padding);
   paddingValue.textContent = String(state.settings.padding);
   cursorStyleSelect.value = state.settings.cursorStyle;
@@ -151,6 +153,25 @@ export function initSettingsUI() {
     applyBlur();
   });
   opacityInput.addEventListener('change', saveSettings);
+
+  // Fill the track up to the thumb (the CSS gradient reads this variable).
+  const paintRange = (input) => {
+    const min = Number(input.min) || 0;
+    const max = Number(input.max) || 100;
+    const value = Number(input.value);
+    const percent = max > min ? ((value - min) / (max - min)) * 100 : 0;
+    input.style.setProperty('--range-progress', `${percent}%`);
+  };
+  for (const input of [fontSizeInput, opacityInput, paddingInput]) {
+    input.addEventListener('input', () => paintRange(input));
+    paintRange(input);
+  }
+
+  blurBackgroundInput.addEventListener('change', () => {
+    state.settings.blurBackground = blurBackgroundInput.checked;
+    applyBlur();
+    saveSettings();
+  });
 
   paddingInput.addEventListener('input', () => {
     state.settings.padding = clampNumber(paddingInput.value, 0, 32, DEFAULTS.padding);

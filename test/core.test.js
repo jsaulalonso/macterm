@@ -16,6 +16,7 @@ const DEFAULTS = {
   copyOnSelect: true,
   quitOnLastTab: true,
   opacity: 1,
+  blurBackground: false,
   padding: 8,
   cursorStyle: 'block',
   macOptionIsMeta: false,
@@ -43,6 +44,7 @@ test('sanitizeSettings keeps valid persisted values', () => {
     cursorStyle: 'bar',
     copyOnSelect: false,
     verticalTabs: true,
+    blurBackground: true,
   }, DEFAULTS, THEMES);
 
   assert.equal(result.theme, 'dracula');
@@ -53,6 +55,7 @@ test('sanitizeSettings keeps valid persisted values', () => {
   assert.equal(result.cursorStyle, 'bar');
   assert.equal(result.copyOnSelect, false);
   assert.equal(result.verticalTabs, true);
+  assert.equal(result.blurBackground, true);
 });
 
 test('sanitizeSettings rejects unknown themes and out-of-range numbers', () => {

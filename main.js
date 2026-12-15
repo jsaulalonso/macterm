@@ -12,7 +12,7 @@ let nextPtyId = 1;
 
 const SETTINGS_KEYS = new Set([
   'theme', 'fontFamily', 'fontSize', 'copyOnSelect',
-  'quitOnLastTab', 'opacity', 'padding', 'cursorStyle', 'macOptionIsMeta', 'verticalTabs',
+  'quitOnLastTab', 'opacity', 'blurBackground', 'padding', 'cursorStyle', 'macOptionIsMeta', 'verticalTabs',
 ]);
 let cachedSettings = null;
 

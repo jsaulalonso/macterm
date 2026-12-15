@@ -32,8 +32,8 @@ export function createPane(tab, onFocus) {
   const term = new Terminal({
     fontFamily: cssFontFamily(),
     fontSize: state.settings.fontSize,
-    lineHeight: 0.5,
-    letterSpacing: 1,
+    lineHeight: 1.15,
+    letterSpacing: 0,
     cursorBlink: true,
     cursorStyle: state.settings.cursorStyle,
     macOptionIsMeta: state.settings.macOptionIsMeta,

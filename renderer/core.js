@@ -32,7 +32,7 @@
     if (['block', 'bar', 'underline'].includes(source.cursorStyle)) {
       out.cursorStyle = source.cursorStyle;
     }
-    for (const key of ['copyOnSelect', 'quitOnLastTab', 'macOptionIsMeta', 'verticalTabs']) {
+    for (const key of ['copyOnSelect', 'quitOnLastTab', 'macOptionIsMeta', 'verticalTabs', 'blurBackground']) {
       if (typeof source[key] === 'boolean') out[key] = source[key];
     }
     return out;

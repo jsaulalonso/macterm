@@ -49,8 +49,9 @@ renderer when available.
 
 - 8 built-in themes: macterm dark/light, Dracula, Nord, Tokyo Night, Gruvbox and
   Solarized dark/light.
-- Font family and size, background opacity with blur, and an option to use `⌥`
-  as Meta so you can type composed characters such as `|`, `@` or `#`.
+- Font family and size, background opacity, and an optional window blur behind
+  a translucent background (off by default), plus an option to use `⌥` as Meta
+  so you can type composed characters such as `|`, `@` or `#`.
 - The tab bar shares the terminal background; the settings panel and find bar
   stay opaque so they are always readable.
 
