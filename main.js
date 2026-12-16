@@ -111,6 +111,10 @@ function createWindow() {
     minWidth: 480,
     minHeight: 320,
     titleBarStyle: 'hiddenInset',
+    // En macOS, el primer clic sobre una ventana inactiva solo la activa y no
+    // llega al contenido. Esto entrega ese clic al renderer, para que el panel
+    // (o el input) bajo el cursor reciba el foco de una sola vez.
+    acceptFirstMouse: true,
     trafficLightPosition: { x: 16, y: 15 },
     transparent: true,
     visualEffectState: 'active',
