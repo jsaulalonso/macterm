@@ -38,6 +38,10 @@ export function createPane(tab, onFocus) {
     cursorStyle: state.settings.cursorStyle,
     macOptionIsMeta: state.settings.macOptionIsMeta,
     allowTransparency: true,
+    // Separadores de palabras al hacer doble clic. Es el conjunto por
+    // defecto de xterm más ':', para que en «uno:dos» se seleccione solo
+    // «uno» o «dos».
+    wordSeparator: " ()[]{}',\"`:",
     scrollback: 10000,
     theme: xtermTheme(state.settings.theme),
   });

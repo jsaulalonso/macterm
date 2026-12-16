@@ -229,17 +229,28 @@ body.resizing-row, body.resizing-row * { cursor: row-resize !important; }
 .xterm .xterm-scrollable-element > .scrollbar,
 .xterm .xterm-scrollable-element > .shadow { display: none !important; }
 
-/* Indicador sutil del panel con foco cuando hay varios */
+/* Indicador del panel con foco cuando hay varios */
 .pane.active::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 5;
   pointer-events: none;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--accent) 85%, transparent),
+    inset 0 0 14px color-mix(in srgb, var(--accent) 18%, transparent);
   display: none;
 }
 .tab-page.multiple-panes .pane.active::after { display: block; }
+
+/* Atenuar los paneles sin foco para que el activo resalte más */
+.tab-page.multiple-panes .terminal-host {
+  transition: opacity 0.15s ease;
+}
+.tab-page.multiple-panes .pane:not(.active) .terminal-host { opacity: 0.65; }
+.tab-page.multiple-panes .pane.active .terminal-host { opacity: 1; }
+.tab-page.pane-zoomed .terminal-host { opacity: 1 !important; }
 
 /* Zoom: collapse the split wrappers so the active pane fills the tab. */
 .tab-page.pane-zoomed .split { display: contents; }
