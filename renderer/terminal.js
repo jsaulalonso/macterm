@@ -36,6 +36,9 @@ export function createPane(tab, onFocus) {
     letterSpacing: 0,
     cursorBlink: true,
     cursorStyle: state.settings.cursorStyle,
+    // Con el cursor de tipo barra, 1px se ve casi invisible en pantallas
+    // de alta densidad; 2px CSS lo mantiene fino pero legible.
+    cursorWidth: 2,
     macOptionIsMeta: state.settings.macOptionIsMeta,
     allowTransparency: true,
     // Separadores de palabras al hacer doble clic. Es el conjunto por
@@ -75,6 +78,9 @@ export function createPane(tab, onFocus) {
     closed: false,
     writeBuffer: [],
     writeState: { bytes: 0, paused: false },
+    // ¿La aplicación pidió modifyOtherKeys? (CSI > 4 ; 2 m)
+    modifyOtherKeys: false,
+    modeScanTail: '',
   };
   tab.panes.set(pane.id, pane);
 
@@ -115,6 +121,19 @@ export function createPane(tab, onFocus) {
   // Option+⌫ = borrar palabra (ESC DEL)
   term.attachCustomKeyEventHandler((event) => {
     if (event.type !== 'keydown') return true;
+
+    // Shift+Enter = salto de línea. Solo se envía cuando la aplicación pidió
+    // modifyOtherKeys (pi, por ejemplo, lo activa al no encontrar el protocolo
+    // Kitty); así en un shell normal Shift+Enter sigue siendo Enter.
+    if (event.key === 'Enter' && event.shiftKey
+      && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      if (pane.modifyOtherKeys) {
+        if (pane.ptyId) api.writePty(pane.ptyId, '\x1b[27;2;13~');
+        event.preventDefault();
+        return false;
+      }
+      return true;
+    }
 
     // ⌘← / ⌘→ = beginning / end of the command line (Home / End), honoring
     // the application cursor keys mode used by shells and full-screen apps.
@@ -248,8 +267,23 @@ export function scheduleFitAll() {
   });
 }
 
+// Sigue los cambios de modo de teclado que pide la aplicación, p. ej. pi
+// activa modifyOtherKeys con CSI > 4 ; 2 m cuando no hay protocolo Kitty.
+// La secuencia puede llegar partida entre dos chunks de la pty, así que se
+// guarda una pequeña cola del chunk anterior.
+const MODIFY_OTHER_KEYS_ON = '\x1b[>4;2m';
+const MODIFY_OTHER_KEYS_OFF = '\x1b[>4;0m';
+function trackKeyboardModes(pane, data) {
+  const scan = pane.modeScanTail + data;
+  const on = scan.lastIndexOf(MODIFY_OTHER_KEYS_ON);
+  const off = scan.lastIndexOf(MODIFY_OTHER_KEYS_OFF);
+  if (on !== -1 || off !== -1) pane.modifyOtherKeys = on > off;
+  pane.modeScanTail = scan.slice(-(MODIFY_OTHER_KEYS_ON.length - 1));
+}
+
 export function queuePaneData(pane, data) {
   if (pane.closed) return;
+  trackKeyboardModes(pane, data);
   const ws = pane.writeState;
   ws.bytes += data.length;
   pane.writeBuffer.push(data);
